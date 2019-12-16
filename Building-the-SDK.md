@@ -2,7 +2,4 @@ A pre-generated version of the latest SDK is included in the `sdk` folder. This 
 
 # Generating the SDK
 
-If you would prefer to generate the Python SDK locally from the FINBOURNE OpenAPI specification, follow these steps:
-  1. download the latest swagger.json file from https://api.lusid.com/swagger/index.html
-  1. save it in this directory as `lusid.json`
-  1. run `docker-compose up --build && docker-compose rm -f`
+If you would prefer to generate the Python SDK locally from the FINBOURNE OpenAPI specification, refer to https://github.com/finbourne/lusid-sdk-generators
