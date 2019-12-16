@@ -2,4 +2,4 @@ A pre-generated version of the latest SDK is included in the `sdk` folder. This 
 
 # Generating the SDK
 
-If you would prefer to generate the Python SDK locally from the FINBOURNE OpenAPI specification, refer to https://github.com/finbourne/lusid-sdk-generators
+If you would prefer to generate the C# SDK locally from the FINBOURNE OpenAPI specification, refer to https://github.com/finbourne/lusid-sdk-generators
