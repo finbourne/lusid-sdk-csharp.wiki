@@ -2,7 +2,7 @@ We have provided a set of examples within the [repository](https://github.com/fi
 
 ## Running the Tutorials
 
-The tutorials can be run as tests from within the [`sdk`](https://github.com/finbourne/lusid-sdk-csharp/tree/master/sdk) folder. First set up your [API credentials](https://github.com/finbourne/lusid-sdk-csharp/wiki/API-Credentials) and then run the tests using the following command:
+The tutorials can be run as tests from within the [`sdk`](https://github.com/finbourne/lusid-sdk-csharp/tree/master/sdk) folder. First set up your [API credentials](https://github.com/finbourne/lusid-sdk-csharp/wiki/API-Credentials) (if using a `secrets.json` file place this in the `sdk` folder) and then run the tests using the following command:
 
 ```
 $ dotnet test -v n
