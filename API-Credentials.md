@@ -20,6 +20,14 @@ The SDK configuration can be supplied by setting the following environment varia
 | `FBN_PASSWORD` | The password of the account being used for accessing the API |
 | `FBN_APP_NAME` | An optional identifier for your application |
 
+OR
+
+| Name |  Value |
+| --- | --- |
+| `FBN_LUSID_API_URL` | Your LUSID API url, this is the value for 'API Url' in your portal |
+| `FBN_ACCESS_TOKEN` | A personal access token; see [Section 3 of this KB article](https://support.lusid.com/knowledgebase/article/KA-01667/) |
+| `FBN_APP_NAME` | An optional identifier for your application |
+
 ## Configuration File
 
 To supply the SDK configuration via a file, create a `secrets.json` with the structure below and populated with the appropriate values.
