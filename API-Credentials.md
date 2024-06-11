@@ -58,7 +58,7 @@ To supply the SDK configuration via a file, create a `secrets.json` with the str
 | `password` | The password of the account being used for accessing the API |
 | `applicationName` | An optional identifier for your application |
 
-The path to the `secrets.json` is then passed to [`ApiFactoryBuilder.Build()`](https://github.com/finbourne/lusid-sdk-csharp/blob/main/sdk/Lusid.Sdk/Extensions/ApiFactoryBuilder.cs) which returns a configured LUSID API client. 
+The path to the `secrets.json` is then passed to [`ApiFactoryBuilder.Build()`](https://github.dev/finbourne/lusid-sdk-csharp/blob/main/sdk/Lusid.Sdk/Extensions/ApiFactoryBuilder.cs) which returns a configured LUSID API client. 
 
 ### For example, to authenticate using the `secrets.json`:
 
