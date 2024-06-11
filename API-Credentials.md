@@ -36,6 +36,7 @@ To supply the SDK configuration via a file, create a `secrets.json` with the str
 {
   "api" : {
     "apiUrl": "",
+    "lusidUrl": "",
     "tokenUrl": "",
     "clientId": "",
     "clientSecret": "",
@@ -48,7 +49,8 @@ To supply the SDK configuration via a file, create a `secrets.json` with the str
 
 | Key | Description |
 | --- | --- |
-| `apiUrl` | Your LUSID API url, this is the value for 'API Url' in your portal |
+| `apiUrl` | Your LUSID API url, this is the value for 'API Url' in your portal (for backwards compatibility with sdk versions before v2)|
+| `lusidUrl` | Your LUSID API url, this is the value for 'API Url' in your portal |
 | `tokenUrl` | Okta endpoint to generate the authentication token, this is the value for 'Token Url' in your portal |
 | `clientId` | OpenID Connect Client ID, this is the value for 'Client Id' in your portal |
 | `clientSecret` | OpenID Connect Client Secret, this is the value for 'Secret' in your portal |
@@ -56,4 +58,38 @@ To supply the SDK configuration via a file, create a `secrets.json` with the str
 | `password` | The password of the account being used for accessing the API |
 | `applicationName` | An optional identifier for your application |
 
-The path to the `secrets.json` is then passed to [`LusidApiFactoryBuilder.Build()`](https://github.com/finbourne/lusid-sdk-csharp/blob/master/sdk/Lusid.Sdk/Utilities/LusidApiFactoryBuilder.cs) which returns a configured LUSID API client. For examples on how to do this refer to the [tutorials](https://github.com/finbourne/lusid-sdk-csharp/tree/master/sdk/Lusid.Sdk.Tests/tutorials).
+The path to the `secrets.json` is then passed to [`ApiFactoryBuilder.Build()`](https://github.com/finbourne/lusid-sdk-csharp/blob/main/sdk/Lusid.Sdk/Extensions/ApiFactoryBuilder.cs) which returns a configured LUSID API client. 
+
+### For example, to authenticate using the `secrets.json`:
+
+* First add the package:
+```
+dotnet add package Lusid.Sdk
+```
+
+* Then call the GetHoldings API:
+
+```csharp
+using Lusid.Sdk.Api;
+using Lusid.Sdk.Extensions;
+
+var apiFactory = ApiFactoryBuilder.Build("secrets.json");
+var transactionsPortfolioApi = apiFactory.Api<ITransactionPortfoliosApi>();
+var holdings = transactionsPortfolioApi.GetHoldings("shares-isa","barclays");
+
+Console.WriteLine(holdings);
+```
+
+### To authenticate using a PAT:
+
+```csharp
+using Lusid.Sdk.Api;
+using Lusid.Sdk.Extensions;
+
+var pat = new PersonalAccessTokenProvider("myPAT");
+var apiFactory = ApiFactoryBuilder.Build("https://xxx.lusid.com/api", pat);
+var transactionsPortfolioApi = apiFactory.Api<ITransactionPortfoliosApi>();
+var holdings = transactionsPortfolioApi.GetHoldings("shares-isa","barclays");
+
+Console.WriteLine(holdings);
+```
